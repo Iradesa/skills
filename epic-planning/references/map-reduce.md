@@ -18,36 +18,36 @@ Split the work into independent chunks, work them in parallel with uniform mappe
 
 ### When to use
 
-- Large analysis that partitions cleanly: an audit across modules, processing many documents.
+- A large analysis can run in parallel across independent inputs, such as code modules or groups of documents.
 - Many changes of the same kind across a codebase.
 - Chunks are mostly independent, and a reducer can resolve what crosses them.
 
 ### When NOT to use
 
-- The work does not partition cleanly: a [Swarm](swarm.md) or a [Project](project.md).
-- Chunks depend on each other in sequence: a [Chain](chain.md).
-- Competing approaches to the same problem: an [Arena](arena.md).
+- Use an [Arena](arena.md) to compare competing approaches to one problem.
+- Use a [Chain](chain.md) when chunks have to run in dependency order.
+- Use a [Swarm](swarm.md) or a [Project](project.md) when the work resists a clean split.
 
 ## Planning
 
 ### Pre-requisites
 
-- A target that splits into at least two chunks. If it yields fewer, it is not a map-reduce.
+- Map-Reduce requires two or more chunks.
 
 ### Phase: Split
 
-Partition the target into chunks:
+Choose how to split the epic's target, such as a codebase or a collection of documents.
 
 - `by-module`: the modules to be changed or created, one chunk each.
 - `by-deliverable`: the distinct deliverables of the epic, one chunk each.
-- `by-directory`: the top-level directories of the target path, one chunk each.
+- `by-directory`: use each immediate subdirectory of the target as one chunk.
 - `manual`: when none of these fit, find what does and use it to draw the boundaries.
 
-The number of chunks is the number of mappers.
+Assign one mapper to each chunk.
 
 ### Phase: Batches
 
-A reducer takes at most seven mappers. With more chunks than that, group them into batches, each with its own reducer, and add a reducer above the batch reducers to reconcile their results. Batching can nest as deep as it needs to.
+Give each reducer the outputs of up to seven mappers. For a larger split, group the chunks into batches. Give each batch its own reducer and put another reducer above the batch reducers to reconcile their results. Add more levels of reducers as needed.
 
 A later generation may split again and run another map-reduce on the result.
 
