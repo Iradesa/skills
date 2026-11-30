@@ -2,6 +2,16 @@
 
 Each top-level folder is a skill. Skills are written to the [instructions standard](standards/references/instructions.md), which says how a skill is laid out and worded, and reviewed by the [checks for instructions](review/references/agent-instructions.md#instructions-for-agents).
 
+## Forkable
+
+This skills repo is meant to be forked. Keep the descriptions and instructions organization agnostic to make them fork friendly.
+
+The following sibling repos are also meant to be forked. They can be mentioned, but should not include the org name:
+
+- `workflows`
+- `workspace-ansible`
+- `workspace-dotfiles`
+
 ## Design documents
 
 The documents skills ask agents to write follow the formats and schemas of the Refinery ontology, in `wyrd-company/refinery-ontology`. The skills themselves are Markdown in our own words: we adapt the ontology, and do not adopt Refinery as a whole.
