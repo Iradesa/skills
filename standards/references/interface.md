@@ -2,7 +2,7 @@
 
 Read this when building or reviewing a graphical interface such as a web application, a site or a native application. For command-line tools and terminal interfaces, read [Terminal](terminal.md). How an interface is designed, and where its decisions are recorded, is in [designing](../../designing/references/interface.md).
 
-The product's `DESIGN.md` sets its look. These rules are the floor every look keeps. A platform's own guidelines win on that platform where they differ.
+The product's `DESIGN.md` sets its look. These rules are the floor every look keeps. A platform's own guidelines win on that platform where they differ. For Persuade and Show web surfaces — marketing, product and showcase sites — [Marketing UX](marketing-ux.md) extends this floor with rules for expressive motion, scroll storytelling and creative rendering.
 
 ## Feedback and control
 
@@ -51,7 +51,7 @@ Interfaces meet WCAG 2.2 at level AA.
 - **Repeated items align** whatever their content: equal sizes from the layout, one slot that absorbs variable length, anchors such as a price or a status in a fixed place, media in a fixed ratio.
 - **Truncate identifiers, not explanations,** and keep the full value reachable.
 - **Content has a maximum width,** with prose at 45 to 75 characters a line. Backgrounds may run full width.
-- **One scroll per axis.** Avoid scroll areas inside a scrolling page, and never take over scrolling.
+- **One scroll per axis.** Avoid scroll areas inside a scrolling page, and never hijack native scroll physics (scroll-driven sections on Persuade and Show surfaces follow [Marketing UX](marketing-ux.md#scroll-storytelling-and-page-transitions)).
 - **Tables:** the header stays in view, the whole row selects it, selection shows its count and its bulk actions, active filters show and can be removed, and a missing value is a dash, not "N/A". Status and primary actions on a row are always visible; only secondary ones wait for hover.
 
 ## Components and states
@@ -84,9 +84,9 @@ Interfaces meet WCAG 2.2 at level AA.
 
 ## Motion
 
-- **Motion has a purpose:** feedback, showing where something went, showing a change of state, or explaining. Without one, it is cut. What the person is reading or acting on does not move for effect.
+- **Motion has a purpose:** feedback, showing where something went, showing a change of state, or explaining. Without one, it is cut. On Work and Read surfaces, what the person is reading or acting on does not move for effect.
 - **Frequent actions do not animate.** Anything done many times an hour responds instantly.
-- **Routine motion lasts 300ms or less:** about 100 to 160ms for a press, 150 to 250ms for a menu, up to 300ms for a panel. An exit is quicker than its entrance.
+- **Routine motion lasts 300ms or less:** about 100 to 160ms for a press, 150 to 250ms for a menu, up to 300ms for a panel. An exit is quicker than its entrance. First-impression and explanatory sequences on Persuade and Show surfaces follow [Marketing UX](marketing-ux.md#expressive-motion-and-choreography).
 - **Ease out,** for entering and responding. Bounce and elastic easing only where the product's language calls for them.
 - **Animate transform and opacity,** and name each property transitioned. Entrances start near full size, not from nothing; a popover grows from its trigger.
 - **Interruptible:** a repeated trigger redirects the motion rather than restarting it.

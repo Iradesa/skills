@@ -13,7 +13,7 @@ Then name what success is on each surface. It sets how much the design expresses
 - **Read:** the person understands something. Documentation, guides and changelogs. Structure serves comprehension first, then comfort over a long read.
 - **Show:** the person looks at the work itself. Portfolios, galleries and demonstrations. The work leads, and the interface recedes.
 
-Name it per surface, not per product. A tool's landing page persuades, and its documentation is read.
+Name it per surface, not per product. A tool's landing page persuades, and its documentation is read. For Persuade and Show web surfaces — marketing, product and showcase sites — also read [Marketing UX](marketing-ux.md).
 
 When the operator can show a screen flow or layout more clearly with a sketch, use the [ExcaliDash diagram workflow](excalidash-mood-boards.md#collect-a-diagram-from-the-operator).
 
