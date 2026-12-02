@@ -51,7 +51,7 @@ Interfaces meet WCAG 2.2 at level AA.
 - **Repeated items align** whatever their content: equal sizes from the layout, one slot that absorbs variable length, anchors such as a price or a status in a fixed place, media in a fixed ratio.
 - **Truncate identifiers, not explanations,** and keep the full value reachable.
 - **Content has a maximum width,** with prose at 45 to 75 characters a line. Backgrounds may run full width.
-- **One scroll per axis.** Avoid scroll areas inside a scrolling page, and never hijack native scroll physics (scroll-driven sections on Persuade and Show surfaces follow [Marketing UX](marketing-ux.md#scroll-storytelling-and-page-transitions)).
+- **One scroll per axis.** Avoid scroll areas inside a scrolling page, and never hijack native scroll physics (scroll-driven sections on Persuade and Show web surfaces follow [Marketing UX](marketing-ux.md#scroll-storytelling-and-page-transitions)).
 - **Tables:** the header stays in view, the whole row selects it, selection shows its count and its bulk actions, active filters show and can be removed, and a missing value is a dash, not "N/A". Status and primary actions on a row are always visible; only secondary ones wait for hover.
 
 ## Components and states
@@ -84,9 +84,9 @@ Interfaces meet WCAG 2.2 at level AA.
 
 ## Motion
 
-- **Motion has a purpose:** feedback, showing where something went, showing a change of state, or explaining. Without one, it is cut. On Work and Read surfaces, what the person is reading or acting on does not move for effect.
+- **Motion has a purpose:** feedback, showing where something went, showing a change of state, or explaining. Without one, it is cut. What the person is reading or acting on does not move for effect; showcase and explanatory sequences on Persuade and Show web surfaces follow [Marketing UX](marketing-ux.md#expressive-motion-and-choreography).
 - **Frequent actions do not animate.** Anything done many times an hour responds instantly.
-- **Routine motion lasts 300ms or less:** about 100 to 160ms for a press, 150 to 250ms for a menu, up to 300ms for a panel. An exit is quicker than its entrance. First-impression and explanatory sequences on Persuade and Show surfaces follow [Marketing UX](marketing-ux.md#expressive-motion-and-choreography).
+- **Routine motion lasts 300ms or less:** about 100 to 160ms for a press, 150 to 250ms for a menu, up to 300ms for a panel. An exit is quicker than its entrance. First-impression and explanatory sequences on Persuade and Show web surfaces follow [Marketing UX](marketing-ux.md#expressive-motion-and-choreography).
 - **Ease out,** for entering and responding. Bounce and elastic easing only where the product's language calls for them.
 - **Animate transform and opacity,** and name each property transitioned. Entrances start near full size, not from nothing; a popover grows from its trigger.
 - **Interruptible:** a repeated trigger redirects the motion rather than restarting it.
