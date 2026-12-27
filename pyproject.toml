@@ -9,7 +9,7 @@ dev = [
     "ruff==0.17.8",
     "pymarkdownlnt==0.9.33",
     "rumdl==0.4.4",
-    "ryl==0.30.0",
+    "ryl==0.31.0",
 ]
 
 [tool.ruff]
