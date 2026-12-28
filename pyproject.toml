@@ -2,12 +2,12 @@
 name = "wyrd-skills-tools"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = ["markdown-it-py==4.0.0", "PyYAML==6.0.3"]
+dependencies = ["markdown-it-py==4.0.0", "PyYAML==6.0.5"]
 
 [dependency-groups]
 dev = [
     "ruff==0.17.8",
-    "pymarkdownlnt==0.9.33",
+    "pymarkdownlnt==0.9.43",
     "rumdl==0.4.4",
     "ryl==0.31.0",
 ]
