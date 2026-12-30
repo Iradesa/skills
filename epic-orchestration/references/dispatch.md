@@ -50,4 +50,8 @@ models list review <level> --apart-from <provider>/<model>  # to review what tha
 
 The task's `model` and `effort`, when set, override the lookup for its executor. Where another instruction names a type and a level, such as for an escalation or a lens, the rest of the lookup is the same.
 
-When the lookup fails, or none of the listed models can be used, do not dispatch. Report the command's message to the operator and log the hold, because a model picked without the lookup is one nobody has trusted with the work. An escalation needs the same lookup, so it cannot settle this.
+When the lookup fails, or none of the listed models can be used, do not dispatch: a model picked without the lookup is one nobody has trusted with the work. Report the command's message where your role reports what stops it:
+
+- **A pass of an epic** logs the hold on the epic task and notifies the operator. An escalation needs the same lookup, so it cannot settle this.
+- **A reviewer** records the lens as [missing](../../review/references/lenses.md#missing-lenses).
+- **Anyone else** hands off as [blocked](../../executing/SKILL.md#being-blocked).
