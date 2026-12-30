@@ -6,7 +6,7 @@ This skill runs an epic from handoff through acceptance and cleanup. It covers t
 | --- | --- |
 | [SKILL.md](SKILL.md) | The pass, its authority and the record it reads |
 | [Start](references/start.md) | Claim, branches, pull requests, schedule and first dispatches |
-| [Dispatch](references/dispatch.md) and [Parallel siblings](references/parallel-siblings.md) | Dispatch preflight, prompts, model selection and integration between siblings |
+| [Dispatch](references/dispatch.md) and [Parallel siblings](references/parallel-siblings.md) | Dispatch preflight, prompts, model selection, starts from Broam and integration between siblings |
 | [Review queue](references/review-queue.md) | Review handoff, CI, reviewer slots and queue order |
 | [Merge a child](references/merge-child.md) | Merge authority, gates and checks after a merge |
 | [Decide](references/decide.md) | How to make and record a ruling |
@@ -45,6 +45,7 @@ Our November 2026 skills drafts supplied the five patterns and how to run them, 
 | --- | --- | --- |
 | [kanban-md](https://github.com/antopolskiy/kanban-md) | MIT | Task boards, dependencies, claims and activity logs |
 | [T3 Code](https://github.com/wyrd-company/t3code) | MIT | Orchestrator sessions and pass schedules |
+| [Broam](https://github.com/wyrd-company/broam) | Apache-2.0 | Starts within the epic's budget, and the report of its end |
 | [Vector](https://github.com/vectordotdev/vector) | MPL-2.0 | Filtering and publishing board events |
 | [Trowel](https://github.com/wyrd-company/trowel) | Apache-2.0 | Relaying GitHub and board events |
 | [NATS](https://github.com/nats-io/nats-server) | Apache-2.0 | Event subjects, streams and durable consumers |

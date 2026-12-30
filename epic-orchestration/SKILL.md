@@ -30,7 +30,7 @@ For a Git-backed board, name who publishes board changes before dispatching chil
 
 - **Scripts** do what is mechanical, before any model wakes: routing events now, and any check that needs no reading. When a pass keeps doing the same mechanical step, that step belongs in a script.
 - **The pass** does what the record settles: releasing tasks, dispatching when the preflight gives one next step, repairing a claim when the evidence is unambiguous, checking after a merge, keeping GitHub current.
-- **An escalation** to a stronger model does what needs judgment: a ruling, a state you did not expect, a block, what a deferred finding becomes. Delegate it with the epic and the question, on the model that [Dispatch](references/dispatch.md#the-model) gives for `execute` at `high`, and wait for it: several at once, such as an arena's council, run in parallel. It returns its ruling, and you log it on the epic task. Only the epic task's holder writes to it. You, or a later pass, act on the ruling.
+- **An escalation** to a stronger model does what needs judgment: a ruling, a state you did not expect, a block, what a deferred finding becomes. Delegate it with the epic and the question, on the model that [Dispatch](references/dispatch.md#the-model) gives for `execute` at `high`, [asking Broam](references/dispatch.md#ask-broam) first when you have its tools, and wait for it: several at once, such as an arena's council, run in parallel. It returns its ruling, and you log it on the epic task. Only the epic task's holder writes to it. You, or a later pass, act on the ruling.
 
 The pass decides nothing the record does not already settle.
 
@@ -75,7 +75,7 @@ Read only what the step at hand needs.
 **The step at hand.**
 
 - [Start](references/start.md): when you have been handed an epic and its task is not claimed yet. It sets up the claim, the epic branches and pull requests, and the schedule that every later pass and event depends on.
-- [Dispatch](references/dispatch.md): when a task is ready for its next agent to implement, remediate, review or accept it. It covers preflight, the prompt and the model.
+- [Dispatch](references/dispatch.md): when a task is ready for its next agent to implement, remediate, review or accept it. It covers preflight, the prompt, the model and asking Broam for the start.
 - [Parallel siblings](references/parallel-siblings.md): when dispatching children that share a base or an integration seam.
 - [Review queue](references/review-queue.md): when a child has been released for review, a review is waiting its turn, the recorded queue needs updating, or a merge has landed. It covers review handoff, required CI, reviewer slots, queue order and remediation.
 - [Merge a child](references/merge-child.md): when checking a child's merge authority, preparing to merge, or verifying a merge that landed. It covers who may merge, the merge gates and the checks after a merge.

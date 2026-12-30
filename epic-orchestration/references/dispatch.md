@@ -1,6 +1,6 @@
 # Dispatch
 
-Read this when a task is ready for its next agent to implement, remediate, review or accept it. It covers preflight, the prompt and model selection.
+Read this when a task is ready for its next agent to implement, remediate, review or accept it. It covers preflight, the prompt, model selection and asking Broam for the start.
 
 ## Before every dispatch
 
@@ -63,3 +63,18 @@ When `delegate_task` cannot run the model the operator named, the lookup fails, 
 - **A pass of an epic** logs the hold on the epic task and notifies the operator. An escalation needs the same lookup, so it cannot settle this.
 - **A reviewer** records the lens as [missing](../../review/references/lenses.md#missing-lenses).
 - **Anyone else** hands off as [blocked](../../executing/SKILL.md#being-blocked).
+
+## Ask Broam
+
+This applies when you have the tool `request_start`: [Broam](https://github.com/wyrd-company/broam/blob/main/docs/user/agent-tools.md) then keeps the epic to its budget. Once a dispatch is ready to go, call `request_start`, and then do what its answer says. Ask for each `delegate_task`, an escalation included. A message to a session that exists needs no start.
+
+- **`request_id`:** make it from the record: the epic, the task, the role and a number, such as `checkout-task-12-review-2`. A later pass then asks for the same start instead of dispatching the task twice. A new round, a new attempt and each of several at once, such as a council's members, take the next number.
+- **`work_type`:** `building` to implement, `review` to review or accept, `orchestration` for an escalation.
+- **`models`:** name the cheapest of [the candidates](#the-model) from each provider, in the list's order, and leave usage to Broam, which weighs it. With Broam, a model that shows `no, until` a time is a candidate too, even when all of them do: Broam waits for the first limit to reset. One with a plain `no` is not. When the dispatch needs one particular model, such as one the operator named or a council member's, name that one alone. Use T3 Code's names from `orchestrator_capabilities`, which calls `claude` `claudeAgent`.
+- **`models` for a review:** leave out every provider that did part of the work, because Broam may later move the thread to any model you name. `--apart-from` takes one, and Broam may have moved the executor too, so check which providers its thread ran on. When that leaves none, name those of the lookup without `--apart-from`. For a follow-up round, name only models that post under the identity it needs.
+
+Broam's answer names no effort. Pass the one that the picked entry has in the list for this dispatch's own type and level.
+
+When the answer says to wait, finish the rest of the pass first, other dispatches included. Then, if the work opens within ten minutes, keep calling `wait_for_start` until it may begin. Otherwise log the hold on the epic task with the request ID, the opening time, and the start and `last_answer` that the answer names, wake a pass at that time, or within an hour when the answer has no known time, as [the pass](../SKILL.md#passes) describes, and end this one. The next pass asks again with the same request ID.
+
+When the answer is an error, correct what it names and ask again. If you cannot, log the hold and notify the operator: an escalation would need a start too.
