@@ -48,4 +48,6 @@ models list review <level> --apart-from <provider>/<model>  # to review what tha
 - **Reviewer:** `--apart-from` takes the model that executed the work, so that another maker's model reviews it. When that leaves no model you can use, run it again without `--apart-from`.
 - **Choice:** the models come cheapest first. Take the first one that can be reached, as `models list --help` explains, and that `delegate_task` can run. `orchestrator_capabilities` gives the provider instance and the name of the effort option to pass for it.
 
-The task's `model` and `effort`, when set, override the lookup for its executor.
+The task's `model` and `effort`, when set, override the lookup for its executor. Where another instruction names a type and a level, such as for an escalation or a lens, the rest of the lookup is the same.
+
+When the lookup fails, or none of the listed models can be used, do not dispatch. Report the command's message to the operator and log the hold, because a model picked without the lookup is one nobody has trusted with the work. An escalation needs the same lookup, so it cannot settle this.

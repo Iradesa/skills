@@ -46,7 +46,7 @@ State what success looks like for this artifact, then turn it into three to six 
 
 Choose how the gladiators differ:
 
-- `by-model`: different models or model families, from `models list <type> <level>`, on the same brief.
+- `by-model`: different models or model families that [Dispatch](../../epic-orchestration/references/dispatch.md#the-model) lists for the work's type and level, on the same brief.
 - `by-approach`: distinct approaches to the same problem: a dependency, an architecture, how the gladiator is instructed, or any other change of approach.
 - `by-grid`: combine the two into a grid of distinct gladiators.
 
