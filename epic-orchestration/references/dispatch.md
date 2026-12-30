@@ -35,22 +35,28 @@ When dispatching siblings that share a base or an integration seam, use [Paralle
 
 ## The model
 
-Look up the model and effort at each dispatch, because which models can be reached changes:
+Choose the model and effort at each dispatch, because usage and which models can be reached change:
 
 ```bash
 models types                                                # the types of work
 models list <type> <level>                                  # to execute
 models list review <level> --apart-from <provider>/<model>  # to review what that model made
+session-quota                                               # each provider's weekly usage, and its pace
 ```
 
 - **Type:** for execution, the type that names the task's work, or `execute` when none is closer.
 - **Level:** the task's `complexity` for execution, `normal` when unset. For a review, the level triage set.
 - **Reviewer:** `--apart-from` takes the model that executed the work, so that another maker's model reviews it. When that leaves no model you can use, run it again without `--apart-from`.
-- **Choice:** the models come cheapest first. Take the first one that can be reached, as `models list --help` explains, and that `delegate_task` can run. `orchestrator_capabilities` gives the provider instance and the name of the effort option to pass for it.
 
-The task's `model` and `effort`, when set, override the lookup for its executor. Where another instruction names a type and a level, such as for an escalation or a lens, the rest of the lookup is the same.
+Every model listed is trusted with the work. Of those that can be reached, as `models list --help` explains, and that `delegate_task` can run, choose by these, in order:
 
-When the lookup fails, or none of the listed models can be used, do not dispatch: a model picked without the lookup is one nobody has trusted with the work. Report the command's message where your role reports what stops it:
+1. **What the operator asked for.** A model, provider or effort they named for the work decides, listed or not, and so does a limit they set, such as a provider to save for other work. Look in the thread, the epic and the task, whose `model` and `effort`, when set, decide for its executor. A `NOTE` in the list is an owner's instruction about that model.
+2. **Usage.** Prefer a provider that is behind pace, then one on pace, then one ahead of pace, as long as it has enough left to finish the work. What a provider has left at its reset is lost, and one that runs out early stops all the work that needs it. Count a provider with no current reading as on pace.
+3. **Cost.** Of the models still equal, take the cheapest. The list is in that order.
+
+`orchestrator_capabilities` gives the provider instance and the name of the effort option to pass for the model. Where another instruction names a type and a level, such as for an escalation or a lens, the rest of the lookup is the same.
+
+When the model the operator named cannot be used, the lookup fails, or none of the listed models can be used, do not dispatch: any other model is one that nobody asked for or trusted with the work. Report what failed where your role reports what stops it:
 
 - **A pass of an epic** logs the hold on the epic task and notifies the operator. An escalation needs the same lookup, so it cannot settle this.
 - **A reviewer** records the lens as [missing](../../review/references/lenses.md#missing-lenses).
