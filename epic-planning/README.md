@@ -11,6 +11,7 @@ Use this skill to turn an agreed goal and bar into work that an orchestrator can
 | [references/project.md](references/project.md) | A dependency graph of tasks and checkpoints |
 | [references/swarm.md](references/swarm.md) | Specialists coordinating within named boundaries |
 | [references/release.md](references/release.md) | Authority, accepted inputs and publication gates |
+| [references/estimate.md](references/estimate.md) | Pricing the epic's work and sending it to Broam |
 | [assets/epic.md](assets/epic.md) | The epic task template |
 
 ## Sources
@@ -44,3 +45,4 @@ Our earlier `task-authoring` skill supplied the rules for stating a user-facing 
 | Source | License | Use |
 |---|---|---|
 | [antopolskiy/kanban-md](https://github.com/antopolskiy/kanban-md) | MIT | The epic's board, its tasks and their dependencies. |
+| [wyrd-company/broam](https://github.com/wyrd-company/broam) | Apache-2.0 | The epic's budget, which the estimate is compared with. |

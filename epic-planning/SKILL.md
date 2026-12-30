@@ -40,6 +40,7 @@ Use one or more of these to shape the epic. Each reference says when to choose t
 - **The issues, ready.** Each issue states its goal and its bar.
 - **The GitHub project.** People follow an epic on GitHub, not on the board. For an epic with one issue, that issue is what they follow. For several issues, use an existing GitHub project or create one for the epic. The orchestrator keeps it current.
 - **The acceptance plan.** When the issues call for [user-acceptance testing](../executing/references/user-acceptance-testing.md), decide where it happens before the epic starts: at the earliest points where a user can accept part of the work, such as a prototype or the first end-to-end slice, as a goal of that task or a task of its own; otherwise as the review stage of the epic task. The final acceptance covers the combined result, not only its parts.
+- **The estimate,** when you have Broam's tool `send_estimate`: read [Estimate](references/estimate.md) once the children are written.
 - **The release plan.** When the epic includes publication, read [Release](references/release.md) to plan authority, the input that ships and the publication gate.
 
 In an epic of any size, the merge from the epic branch into the default branch is too large to review line by line. Quality rests on the review of each child into the epic branch. The final merge checks the combined result: the full checks on the merged state, acceptance, and that nothing reached the epic branch unreviewed. Plan for that: every child gets its own review, and the acceptance plan covers the whole.
