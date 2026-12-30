@@ -46,7 +46,7 @@ State what success looks like for this artifact, then turn it into three to six 
 
 Choose how the gladiators differ:
 
-- `by-model`: different models or model families, from [models.yml](~/models.yml), on the same brief.
+- `by-model`: different models or model families, from `xolotl-models list <type> <level>`, on the same brief.
 - `by-approach`: distinct approaches to the same problem: a dependency, an architecture, how the gladiator is instructed, or any other change of approach.
 - `by-grid`: combine the two into a grid of distinct gladiators.
 
@@ -71,11 +71,11 @@ Write one task per gladiator, as children of the epic, with [task-authoring](../
 
 - A gladiator reads and does only what its task says, so each task is complete on its own. Point to the skills and context it must read; do not copy them in.
 - The tasks are identical except where the gladiators are meant to differ: the approach, for `by-approach`.
-- Set each gladiator's `complexity`. For a `by-model` arena, also set its `model` and `effort`, from [models.yml](~/models.yml).
+- Set each gladiator's `complexity`. For a `by-model` arena, also set its `model` and `effort`, from the same list.
 
 ```bash
 kanban-md create "$TITLE" --dir "$BOARD" --parent "$EPIC" --status backlog \
-  --set-property model='"claude/opus-5.5"' --set-property effort='"high"' --body "$BODY"
+  --set-property model='"claude/claude-opus-5-6"' --set-property effort='"high"' --body "$BODY"
 ```
 
 A gladiator's definition of done is its candidate, delivered on its branch. It closes its own task without review: the judging is its review.

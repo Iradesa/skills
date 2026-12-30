@@ -29,6 +29,23 @@ For every review dispatch, including follow-up rounds, tell the reviewer to read
 
 Tell each child to stop unneeded running resources at handoff and transfer the remaining epic-owned resources to the epic's [ledger](../../ledger/SKILL.md). Record the child's thread link on the epic task when you dispatch.
 
-Look up the model and effort in [models.yml](~/models.yml). Use the task's `complexity` for execution, defaulting to `normal`, and use the level triage set as the review `risk`. The task's `model` and `effort`, when set, override the lookup for its executor. Send remediation back to the executor's own session: it holds the context, and its claim names its thread.
+Send remediation back to the executor's own session: it holds the context, and its claim names its thread.
 
 When dispatching siblings that share a base or an integration seam, use [Parallel siblings](parallel-siblings.md).
+
+## The model
+
+Look up the model and effort at each dispatch, because which models can be reached changes:
+
+```bash
+xolotl-models types                                                # the types of work
+xolotl-models list <type> <level>                                  # to execute
+xolotl-models list review <level> --apart-from <provider>/<model>  # to review what that model made
+```
+
+- **Type:** for execution, the type that names the task's work, or `execute` when none is closer.
+- **Level:** the task's `complexity` for execution, `normal` when unset. For a review, the level triage set.
+- **Reviewer:** `--apart-from` takes the model that executed the work, so that another maker's model reviews it. When that leaves no model you can use, run it again without `--apart-from`.
+- **Choice:** the models come cheapest first. Take the first one that can be reached, as `xolotl-models list --help` explains, and that `delegate_task` can run. `orchestrator_capabilities` gives the provider instance and the name of the effort option to pass for it.
+
+The task's `model` and `effort`, when set, override the lookup for its executor.

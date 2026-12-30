@@ -30,7 +30,7 @@ For a Git-backed board, name who publishes board changes before dispatching chil
 
 - **Scripts** do what is mechanical, before any model wakes: routing events now, and any check that needs no reading. When a pass keeps doing the same mechanical step, that step belongs in a script.
 - **The pass** does what the record settles: releasing tasks, dispatching when the preflight gives one next step, repairing a claim when the evidence is unambiguous, checking after a merge, keeping GitHub current.
-- **An escalation** to a stronger model does what needs judgment: a ruling, a state you did not expect, a block, what a deferred finding becomes. Delegate it with the epic and the question, choosing its model from [models.yml](~/models.yml), and wait for it: several at once, such as an arena's council, run in parallel. It returns its ruling, and you log it on the epic task. Only the epic task's holder writes to it. You, or a later pass, act on the ruling.
+- **An escalation** to a stronger model does what needs judgment: a ruling, a state you did not expect, a block, what a deferred finding becomes. Delegate it with the epic and the question, choosing its model from `xolotl-models list execute high`, and wait for it: several at once, such as an arena's council, run in parallel. It returns its ruling, and you log it on the epic task. Only the epic task's holder writes to it. You, or a later pass, act on the ruling.
 
 The pass decides nothing the record does not already settle.
 

@@ -111,7 +111,7 @@ class CheckTests(TreeFixture):
             "`[code](missing-inline.md)`\n\n```md\n[code](missing-block.md)\n```\n"
             "\n<!-- [comment](missing-comment.md) -->\n"
             "[remote](https://example.com/a) [mail](mailto:a@example.com)\n"
-            "[home](~/models.yml) [absolute](/skills/alpha/SKILL.md)\n",
+            "[home](~/AGENTS.md) [absolute](/skills/alpha/SKILL.md)\n",
         )
         self.assertEqual([], check_tree(self.root))
 

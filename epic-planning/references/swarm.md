@@ -81,9 +81,9 @@ Write the drone tasks for the shape you chose, with [task-authoring](../../task-
 - A drone reads and does only what its task says, so each task is complete on its own. Point to the skills and context it must read; do not copy them in.
 - When drones claim their own tasks, tag each task with the speciality that suits it. Drones pick by that tag.
 - For a race, write the same task once per arm.
-- Set each task's `complexity`. For a race between models, also set each arm's `model` and `effort`, from [models.yml](~/models.yml).
+- Set each task's `complexity`. For a race between models, also set each arm's `model` and `effort`, from `xolotl-models list <type> <level>`.
 
 ```bash
 kanban-md create "$TITLE" --dir "$BOARD" --parent "$EPIC" --status backlog \
-  --set-property model='"claude/opus-5.5"' --set-property effort='"high"' --body "$BODY"
+  --set-property model='"claude/claude-opus-5-6"' --set-property effort='"high"' --body "$BODY"
 ```

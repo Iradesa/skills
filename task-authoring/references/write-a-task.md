@@ -102,8 +102,8 @@ The board's configuration owns the allowed values. This is what each field is fo
 | `assignee` | The operator the work is done for: the operator whose agent claims the task, as [task-ownership](../../task-ownership/SKILL.md) sets it |
 | `hitl` | The people who take part, as comma-separated `handle:role` pairs, with handles from `git operator list`. `work`: they do some or all of the work. `judge`: they decide a soft claim, or an arena. `accept`: they accept the result in [acceptance testing](../../executing/references/user-acceptance-testing.md). A person with two roles is listed once for each |
 | `council` | The task will be reviewed by a council |
-| `complexity` | How hard the work is: `low` when it is mechanical and fully specified, `high` when it needs design judgment, settles ambiguity or reaches across the system, `normal` otherwise and when unset. Dispatch looks up the model and effort for it in [models.yml](~/models.yml) |
-| `model`, `effort` | Override the lookup, only when the work needs a particular model: an arena or a race between models. `model` is `provider/model`, as models.yml names them |
+| `complexity` | How hard the work is: `low` when it is mechanical and fully specified, `high` when it needs design judgment, settles ambiguity or reaches across the system, `normal` otherwise and when unset. [Dispatch](../../epic-orchestration/references/dispatch.md#the-model) looks up the model and effort for it |
+| `model`, `effort` | Override the lookup, only when the work needs a particular model: an arena or a race between models. `model` is `provider/model`, as `xolotl-models list` prints them |
 | `risk` | How much review the work gets: `low`, `normal` or `high`. Set it from what a miss would cost, as [review's triage](../../review/references/triage.md) describes. The reviewer may raise it, never lower it |
 | `priority`, `parent`, dependencies | Order of work and structure |
 
